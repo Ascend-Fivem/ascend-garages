@@ -18,7 +18,7 @@ function closeGarageMenu() {
     const container = document.querySelector(".container");
     container.style.display = "none";
 
-    fetch("https://qb-garages/closeGarage", {
+    fetch("https://ascend-garages/closeGarage", {
         method: "POST",
         headers: {
             "Content-Type": "application/json; charset=UTF-8",
@@ -159,7 +159,7 @@ function populateVehicleList(garageLabel, vehicles) {
             };
 
             if (status === "Out") {
-                fetch("https://qb-garages/trackVehicle", {
+                fetch("https://ascend-garages/trackVehicle", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json; charset=UTF-8",
@@ -175,7 +175,7 @@ function populateVehicleList(garageLabel, vehicles) {
                         }
                     });
             } else if (isDepotPrice) {
-                fetch("https://qb-garages/takeOutDepo", {
+                fetch("https://ascend-garages/takeOutDepo", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json; charset=UTF-8",
@@ -191,7 +191,7 @@ function populateVehicleList(garageLabel, vehicles) {
                         }
                     });
             } else {
-                fetch("https://qb-garages/takeOutVehicle", {
+                fetch("https://ascend-garages/takeOutVehicle", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json; charset=UTF-8",
