@@ -6,6 +6,7 @@ description 'Allows players to store their vehicles in garages and withdraw job 
 version '1.0.0'
 
 shared_scripts {
+    '@ascend-base/bridge/qb/names.lua', -- keep first
     'config.lua',
     '@ascend-base/shared/locale.lua',
     'locales/en.lua',
@@ -32,3 +33,5 @@ files {
     'html/style.css',
     'html/logo.png',
 }
+
+provide 'qb-garages'
