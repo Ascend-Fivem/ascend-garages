@@ -177,6 +177,7 @@ div {
 }
 
 .garage-logo {
+    height: min(72px, 9vh); /* small enough to leave room for the vehicle list */
     margin-left: auto;
     margin-bottom: 20px;
 }
