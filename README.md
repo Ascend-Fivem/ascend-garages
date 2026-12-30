@@ -1,63 +1,43 @@
-# ascend-garages
+# ascend-garage
 
-**Public Garages**
-* Park owned cars in public garages.
-* You can only parks vehicles that you own in public garages. 
+Garages for ascend-base on ZexM. A player takes out the cars and bikes they own and puts them back. What is in the trunk and
+the glovebox stays with the vehicle, also after a restart of the server.
 
-![image](https://github.com/ascendfivem/ascend-garages/assets/57848836/b56344ea-a902-4c07-9ae6-4984486648d2)
+## In game
 
-**House Garages**
-* Park owned cars in house garages. To add a house garage, you must have the realestate job and do /addgarage.
-* You can only parks vehicles from persons that have the key in a house garage. 
-* You can take every vehicle from the house garages to which you have the key. 
-* You can only parks ground vehicles in house garages. 
+| Who | What |
+| --- | --- |
+| Admin | `/addgarage <name>`: a garage where you are parked, turned as you are. The same name again adds one more spot to it. |
+| Admin | `/delgarage`: removes the spot where you are. |
+| Admin | `/givecar <player id> <model>`: a new vehicle in the garage of this player. |
+| Player | On foot, hold Alt and aim at the blue circle: **Open the garage**. |
+| Player | At the wheel or next to the vehicle, hold Alt: **Put in the garage**. |
 
-**Gang Garages**
-* Allows for gangs to have their own garages.
-* You can parks every vehicle that is owned by gang members in gang garages. 
-* You can take every vehicle from the gang garages. 
+- Every garage gives every vehicle of the player.
+- A vehicle that is out can be brought back from the list, for a price (`config.lua`).
+- A vehicle that was destroyed or removed is back in the garage at once.
+- Its look is kept. A damaged engine stays damaged.
 
-**Job Garages**
-* Allows jobs to have garage specific.
-* You can parks every vehicle that is owned by someone in job garages. 
-* You can take every vehicle from the job garages. 
+The garages are written in `data/garages.json`: keep this file when you replace the resource.
 
-**Depot Garages**
-* Allows depot cars to be retreived from here. Cops can do /depot [price] to send a car to the depot.
+## For other scripts
 
-**Auto Respawn Config**
-* If set to true, cars that are currently outside will be placed in the last garage used.
-* If set to false, cars that are currently outside will be placed in the depot.
+```lua
+-- Server. A car dealer, for example, once the player has paid. A nil plate comes with the reason, as a text.
+local plate, problem = exports['ascend-garage']:GiveVehicle(source, 'futo')
 
-**Shared garages Config**
-* If set to true, Gang and job garages are shared.
-* If set to false, Gang and Job garages are personal.
+-- Server. A vehicle that is already out becomes theirs: its network number and its model.
+local plate, problem = exports['ascend-garage']:ClaimVehicle(source, netId, 'futo')
+```
 
-**Configurations**
-* You can only parks ground vehicles in garages of type "car" in config. 
-* You can only parks water vehicles in garages of type "sea" in config. 
-* You can only parks air vehicles in garages of type "air" in config. 
-* Vehicle types and jobs or gang can be mixed in config.
+The police (ascend-policejob) uses these. A vehicle that is held stays in the list of its owner, who pays or waits.
 
-**Blips and names**
-* Blips and names are modifiable for each garage. 
+```lua
+exports['ascend-garage']:Impound(plate, 500)   -- the owner pays $500 in a garage. Without a price: only the police gives it back
+exports['ascend-garage']:Release(plate)        -- back in the garage
+exports['ascend-garage']:GetImpounded()        -- a list of { plate, name, price }
+exports['ascend-garage']:GetOwner(plate)       -- { citizenid, name }, or nil
+```
 
-
-# License
-
-    ascend Framework
-    Copyright (C) 2021 Joshua Eger
-
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>
-
+The vehicles are in the table `player_vehicles`. Their plate is also their key on ZexM: `ZexM.GetVehicleFromKey(plate)` gives
+the vehicle, 0 if it is not out.

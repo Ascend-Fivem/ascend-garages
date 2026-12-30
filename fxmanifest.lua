@@ -1,37 +1,30 @@
 fx_version 'cerulean'
-game 'gta5'
+use_experimental_fxv2_oal 'yes'
 lua54 'yes'
-author 'sanyo'
-description 'Allows players to store their vehicles in garages and withdraw job vehicles'
+game 'gta6'
+
+name 'ascend-garage'
+description 'Garages for ascend-base on ZexM: the vehicles of the players, with what is in their trunk and glovebox'
 version '1.0.0'
 
-shared_scripts {
-    '@ascend-base/bridge/qb/names.lua', -- keep first
-    'config.lua',
-    '@ascend-base/shared/locale.lua',
-    'locales/en.lua',
-    'locales/*.lua'
-}
+shared_script '@ox_lib/init.lua'
 
-client_scripts {
-    '@PolyZone/client.lua',
-    '@PolyZone/CircleZone.lua',
-    '@PolyZone/ComboZone.lua',
-    'client.lua',
-}
+client_script 'client/main.lua'
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'server.lua'
+    'server/main.lua',
 }
-
-ui_page 'html/index.html'
 
 files {
-    'html/index.html',
-    'html/script.js',
-    'html/style.css',
-    'html/logo.png',
+    'config.lua',
+    'locales/*.json',
+    'client/garages.lua',
 }
 
-provide 'qb-garages'
+dependencies {
+    'oxmysql',
+    'ox_lib',
+    'ox_target',
+    'ascend-base',
+}
